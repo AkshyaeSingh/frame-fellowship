@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRAME Fellowship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        header {
+            padding: 30px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 245, 245, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .nav-link {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: opacity 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link:hover {
+            opacity: 0.6;
+        }
+
+        .nav-link.active {
+            background: #000;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 100px;
+            position: relative;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(100, 100, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 100, 150, 0.06), transparent 40%);
+            pointer-events: none;
+        }
+
+        .sculpture-container {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .sculpture {
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 50%, #d0d0d0 100%);
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+            margin: 0 auto;
+        }
+
+        .sculpture::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: 
+                radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.4), transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(0, 0, 0, 0.1), transparent 50%);
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 400;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            line-height: 1.2;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1 em {
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .cta-container {
+            margin-top: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .cta-button:hover {
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 400;
+            line-height: 1.3;
+            letter-spacing: -1.5px;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+        }
+
+        .section-title em {
+            font-style: italic;
+        }
+
+        .section-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .section-text em {
+            font-style: italic;
+        }
+
+        .section-text strong {
+            font-weight: 600;
+        }
+
+        .highlight-text {
+            font-size: 22px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            font-style: italic;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .benefit-item {
+            padding: 0;
+        }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .benefit-desc {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 80px auto 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px 80px;
+        }
+
+        .faq-item {
+            padding-bottom: 30px;
+        }
+
+        .faq-question {
+            font-size: 17px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            letter-spacing: 0.2px;
+        }
+
+        .faq-answer {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .manifesto-section {
+            background: #fff;
+            margin: 0 -100vw;
+            padding: 120px 100vw;
+        }
+
+        .manifesto-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .manifesto-quote {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: -1px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        .manifesto-text {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+
+        .manifesto-emphasis {
+            font-size: 20px;
+            line-height: 1.8;
+            font-style: italic;
+            margin: 40px 0;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        footer {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            margin-top: 120px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 15px;
+        }
+
+        .footer-links a:hover {
+            color: #1a1a1a;
+        }
+
+        .copyright {
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            nav {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .nav-link {
+                font-size: 14px;
+            }
+
+            .sculpture {
+                width: 300px;
+                height: 300px;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#who" class="nav-link">who it's for</a>
+            <a href="#faq" class="nav-link">faq</a>
+            <a href="#manifesto" class="nav-link">manifesto</a>
+            <a href="#apply" class="nav-link active">apply</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="sculpture-container">
+                <div class="sculpture"></div>
+            </div>
+            <div class="logo-badge">
+                <span>FRAME</span>
+            </div>
+            <h1>A fellowship for creators who want to communicate the future of <em>AI & Humanity</em> to the world.</h1>
+            <div class="cta-container">
+                <a href="#apply" class="cta-button">apply now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="content-section">
+                <p class="section-text">We stand at a crossroads — between a future of deep utopia, where humans live longer, happier, and more fulfilled lives, and a future of disempowerment, misinformation, power control, war, and even extinction.</p>
+                
+                <p class="section-text">The stories we tell <em>now</em> will shape how policymakers regulate, how journalists report, and how the public feels about the future of AI.</p>
+                
+                <p class="section-text">We're looking to bet on <strong>20 creators</strong> who want to lead this revolution — to create high-quality, deeply thoughtful video content about AI future, risk, and safety.</p>
+                
+                <p class="section-text">If that's you, we'll <strong>fly you out to San Francisco</strong> for 3 months — to go all in.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #fff; margin: 0 -100vw; padding: 120px 100vw;">
+        <div class="container">
+            <div class="content-section">
+                <h2 class="section-title">what you'll get</h2>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <h3 class="benefit-title">full support</h3>
+                        <p class="benefit-desc">accommodation, food, flight, stipend, and production resources so you can focus on what matters: making impactful work.</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <h3 class="benefit-title">environment for focus</h3>
+                        <p class="benefit-desc">a creative space built for deep thinking, collaboration, and late-night conversations that spark movements.</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <h3 class="benefit-title">mentorship</h3>
+                        <p class="benefit-desc">learn directly from leading creators in the space, including AI in Context, Species, Rob Miles, Joel Becker, Marie La, David Chee and many more.</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <h3 class="benefit-title">performance insights</h3>
+                        <p class="benefit-desc">track what resonates. understand what truly moves audiences and shapes conversation.</p>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <h3 class="benefit-title">connections</h3>
+                        <p class="benefit-desc">access to creators, researchers, and industry leaders who believe in authentic voices leading the way.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="who">
+        <div class="container">
+            <div class="content-section">
+                <h2 class="section-title">who we're looking for</h2>
+                
+                <p class="section-text">Storytellers, filmmakers, communicators who can inspire the world to ask the right questions.</p>
+                
+                <p class="section-text">People who are <strong>restless, thoughtful, and fearless</strong> — using content to speak the truth.</p>
+                
+                <p class="section-text">Those who <strong>feel the weight of this moment in AI</strong>, and want to rise to meet it.</p>
+                
+                <p class="section-text">We're not looking for creators chasing clout or empty virality.</p>
+                
+                <p class="highlight-text">We're looking for voices that can shape culture.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #fff; margin: 0 -100vw; padding: 120px 100vw;">
+        <div class="container">
+            <div class="content-section">
+                <h2 class="section-title">why apply</h2>
+                
+                <p class="section-text">FRAME isn't a content camp — it's a <strong>moment in history</strong>.</p>
+                
+                <p class="section-text">To look back and say: <em>I helped humanity think clearly about AI when it mattered most.</em></p>
+                
+                <p class="section-text">If you wake up with ideas too big to ignore, questions too heavy to keep in your head, and the urge to shape how billions see the future — we have a spot for you.</p>
+                
+                <p class="highlight-text">It's time to shape the FRAME.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faq">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 80px;">frequently asked questions</h2>
+            <div class="faq-container">
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">what is FRAME?</div>
+                        <div class="faq-answer">FRAME is a fully funded creative fellowship for video creators, storytellers, and communicators who want to shape how the world understand AI Safety and risk concepts. We bring 20 creators to San Francisco for 3 months to create content that matters — films, explainers, documentaries, and stories that reach millions.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">who can apply?</div>
+                        <div class="faq-answer">Anyone who creates or wants to create — filmmakers, YouTubers, journalists, science communicators, animators, podcasters, and storytellers of all kinds. You don't need to be an AI expert — curiosity and clarity matter more than credentials.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">do I need a large following?</div>
+                        <div class="faq-answer">No. We're looking for potential, not popularity, even though following might be a signal of your dedication. Whether you have 100 followers or 100,000, we care about your vision, storytelling ability, and desire to communicate truth.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">what does the fellowship cover?</div>
+                        <div class="faq-answer">Everything. We cover flights, accommodation, food, stipend, production support, and creative resources — so you can focus fully on making your work.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">what will I actually make? what format?</div>
+                        <div class="faq-answer">Each fellow will produce high-quality pieces of content over the course of the fellowship — these could include explainer videos, short films, viral-short form content, podcasts, interviews, AI generated content (not slop) or creative experiments that communicate AI's future and societal impact.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">who's behind FRAME?</div>
+                        <div class="faq-answer">FRAME is a collaboration between Mox and Explainable, dedicated to building a culture of clarity around technology and the future. It's funded by philanthropic foundations supporting responsible AI development and communication.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">where and when does it take place?</div>
+                        <div class="faq-answer">The fellowship will be hosted in San Francisco, the heart of the global AI conversation. The first cohort runs for 3 months, starting January 2026 (exact dates TBD).</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">how are fellows selected?</div>
+                        <div class="faq-answer">We evaluate based on creativity, storytelling ability, clarity of thought, and commitment to meaningful communication. Our selection committee includes both creators and researchers who understand the balance between art and accuracy.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">I have questions, who do I ask them to?</div>
+                        <div class="faq-answer">If you don't find answers in the FAQ section, you can email us questions at questions@framefellowship.com. Please give us a few days to reply before following up.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">what happens after the fellowship?</div>
+                        <div class="faq-answer">FRAME doesn't end when the program does — it's a lifelong network. Fellows gain continued mentorship, funding opportunities, and access to production support for future projects.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">how do I apply?</div>
+                        <div class="faq-answer">Applications open on applytoframe.com. You'll submit a short video or written statement about your vision, your past work (if any), and answer a few additional questions.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="manifesto-section" id="manifesto">
+        <div class="container">
+            <div class="manifesto-content">
+                <h2 class="manifesto-quote">"Every generation faces a defining frontier. Ours is intelligence itself."</h2>
+                
+                <p class="manifesto-text">The world is rewriting its story — through systems that can think, create, and decide.</p>
+                
+                <p class="manifesto-text">We're building machines that outpace our understanding. They already write our words, power our markets, and influence our beliefs. Soon, they may steer decisions that touch every human life.</p>
+                
+                <p class="manifesto-text">As these systems grow more capable, the risks grow too — from <strong>misuse by powerful actors</strong>, to <strong>unintended power-seeking behaviors</strong>, to <strong>loss of human control</strong> altogether.</p>
+                
+                <p class="manifesto-text">These are not distant sci-fi fears. They are the logical outcomes of machines trained to optimize, scale, and survive — without truly understanding what it means to care.</p>
+                
+                <p class="manifesto-text">The danger is not just in the code — it's in the <strong>narrative</strong>.</p>
+                
+                <p class="manifesto-text">If the world misunderstands what's at stake, it won't act until it's too late.</p>
+                
+                <p class="manifesto-emphasis">That's why we exist.</p>
+                
+                <p class="manifesto-text">At <strong>FRAME</strong>, we believe that the most urgent work in AI isn't just in research labs — it's in <em>how we communicate.</em></p>
+                
+                <p class="manifesto-text">We're building a generation of creators who can <strong>translate complexity into clarity</strong>.</p>
+                
+                <p class="manifesto-text">FRAME is for those who can't look away — for those who feel that this is <em>the decade that decides everything.</em></p>
+                
+                <p class="manifesto-text">We exist to find them, support them, and amplify their voices.</p>
+                
+                <p class="manifesto-text">Because when intelligence scales beyond comprehension, <strong>human communication becomes our last safeguard.</strong></p>
+                
+                <p class="manifesto-emphasis">And when everything changes — the storytellers matter most.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#who">who it's for</a>
+                <a href="#faq">faq</a>
+                <a href="#manifesto">manifesto</a>
+                <a href="mailto:questions@framefellowship.com">contact</a>
+            </div>
+            <p class="copyright">© 2025 FRAME Fellowship</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
